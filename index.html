@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BMW Showroom</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Intro: roundel reveal -->
+  <div id="intro" aria-hidden="true">
+    <svg class="roundel-big" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="92" fill="#0a0d13" stroke="#fff" stroke-width="3"/>
+      <path d="M100 100 L100 20 A80 80 0 0 0 20 100 Z" fill="#1c69d4"/>
+      <path d="M100 100 L180 100 A80 80 0 0 0 100 20 Z" fill="#fff"/>
+      <path d="M100 100 L20 100 A80 80 0 0 0 100 180 Z" fill="#fff"/>
+      <path d="M100 100 L100 180 A80 80 0 0 0 180 100 Z" fill="#1c69d4"/>
+    </svg>
+    <p class="intro-text">BMW SHOWROOM</p>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="roundel-sm" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" fill="#0a0d13" stroke="#fff" stroke-width="10"/>
+        <path d="M100 100 L100 20 A80 80 0 0 0 20 100 Z" fill="#1c69d4"/>
+        <path d="M100 100 L180 100 A80 80 0 0 0 100 20 Z" fill="#fff"/>
+        <path d="M100 100 L20 100 A80 80 0 0 0 100 180 Z" fill="#fff"/>
+        <path d="M100 100 L100 180 A80 80 0 0 0 180 100 Z" fill="#1c69d4"/>
+      </svg>
+      <span>BMW</span>
+    </div>
+    <nav class="filters" id="filters">
+      <button class="on" data-fam="All">All</button>
+      <button data-fam="M">M</button>
+      <button data-fam="Series">Series</button>
+      <button data-fam="X">X</button>
+      <button data-fam="Z">Z</button>
+      <button data-fam="i">i Electric</button>
+    </nav>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="bigword" id="bigword">M3</div>
+
+    <aside class="rail" id="rail" aria-label="Models"></aside>
+
+    <section class="hero">
+      <div class="car-wrap" id="carWrap">
+        <svg class="car" id="car" viewBox="0 0 600 260" aria-label="Vehicle preview">
+          <defs>
+            <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+            </linearGradient>
+          </defs>
+          <g id="carBody"></g>
+        </svg>
+      </div>
+      <div class="glow"></div>
+    </section>
+
+    <section class="info" id="info">
+      <p class="fam-label" id="famLabel"></p>
+      <h1 id="name"></h1>
+      <p class="tag" id="tag"></p>
+
+      <div class="stats">
+        <div><span>Power</span><strong id="hp"></strong></div>
+        <div><span>Torque</span><strong id="nm"></strong></div>
+      </div>
+
+      <div class="ctrl">
+        <label for="angle">Angle <output id="angleOut">0°</output></label>
+        <input type="range" id="angle" min="-180" max="180" value="0">
+        <div class="btns">
+          <button id="spin">Auto spin</button>
+          <button id="details" class="primary">Engine &amp; details</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <label>Exterior paint</label>
+        <div class="swatches" id="swatches"></div>
+        <p class="paint-name" id="paintName"></p>
+      </div>
+      <p class="hint">Drag the vehicle to rotate.</p>
+    </section>
+
+    <section class="tech" id="tech" aria-label="Technical details">
+      <h2>Engine &amp; technical</h2>
+      <table id="techTable"></table>
+    </section>
+  </main>
+
+  <section class="wordmark" aria-hidden="true">
+    <span>BMW</span>
+    <i></i>
+  </section>
+
+  <script src="js/models.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
